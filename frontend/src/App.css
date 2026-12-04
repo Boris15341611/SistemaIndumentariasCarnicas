@@ -1,0 +1,1156 @@
+/* =========================================
+   LAYOUT GENERAL DE LA APP
+   Contenedor raíz de la tienda (vista home).
+   ========================================= */
+.app-container {
+  min-height: 100vh;
+  background-color: #f9fafb;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* =========================================
+   BANNER PRINCIPAL / HERO
+   Sección superior con título, subtítulo y buscador.
+   ========================================= */
+.hero-banner {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  width: calc(100% - 2rem);
+  max-width: 76rem;
+  margin: 1.5rem auto 0;
+  padding: clamp(1.5rem, 4.5vw, 3.5rem);
+  border: 1px solid #8e3b3e;
+  border-radius: 1.75rem;
+  background: radial-gradient(ellipse at 75% 5%, #a6323859, transparent 50%),
+    linear-gradient(120deg, #2b1b1d 0%, #6b1f25 65%, #8e252b 100%);
+  color: #fffaf4;
+  box-shadow: 0 14px 40px -26px #6f1d2270;
+}
+
+.hero-banner::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 36rem;
+  height: 36rem;
+  right: -9rem;
+  top: -19rem;
+  border: 1px solid #ffffff12;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4rem #ffffff04, 0 0 0 8rem #ffffff03;
+  pointer-events: none;
+}
+
+/* Título principal del hero. */
+.hero-title {
+  max-width: 36rem;
+  margin: 1.25rem 0;
+  font-size: clamp(2.5rem, 4.8vw, 4.25rem);
+  font-weight: 750;
+  line-height: 1.04;
+  letter-spacing: -.05em;
+}
+
+/* Subtítulo descriptivo bajo el título del hero. */
+.hero-subtitle {
+  max-width: 29rem;
+  font-size: .98rem;
+  line-height: 1.8;
+  color: #e8d0c5;
+}
+
+/* Composición editorial: texto y buscador junto a la indumentaria. */
+.hero-inner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: center; gap: clamp(2rem, 5vw, 4.5rem); }
+.hero-copy { min-width: 0; }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: .65rem; font-size: .65rem; font-weight: 700; letter-spacing: .2em; color: #e6c2b0; }
+.hero-eyebrow::before { content: ''; width: 1.75rem; height: 1px; background: #d5a38e; }
+.hero-title span { display: block; color: #e3b49d; }
+.hero-search-label { display: block; margin-top: 1.75rem; font-size: .75rem; font-weight: 600; color: #f1ded4; }
+.hero-categories { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; margin-top: 1.2rem; color: #e6c8bb; font-size: .72rem; }
+.hero-categories span + span::before { content: '·'; margin-right: 1.25rem; color: #cc9784; }
+.hero-visual { position: relative; width: 100%; max-width: 24rem; justify-self: end; padding: 0 .5rem 1.5rem 0; }
+.hero-photo-frame { overflow: hidden; border-radius: 8rem 1.25rem 1.25rem 1.25rem; border: 5px solid #ffffff17; background: #eae2db; }
+.hero-photo-frame img { display: block; width: 100%; height: 370px; object-fit: cover; object-position: center top; }
+.hero-photo-tag { position: absolute; top: .8rem; right: -.5rem; padding: .75rem 1rem; border: 1px solid #ffffff40; border-radius: .7rem; background: #392124ed; color: #f4ddce; font-size: .55rem; font-weight: 700; line-height: 1.7; letter-spacing: .15em; }
+.hero-photo-caption { position: absolute; left: -1.5rem; right: 1.75rem; bottom: 0; display: flex; align-items: center; gap: .85rem; padding: 1rem 1.1rem; border: 1px solid #f7e7db; border-radius: .9rem; background: #fff9f1; color: #322722; box-shadow: 0 10px 26px #27141624; }
+.hero-caption-mark { display: grid; place-items: center; flex: 0 0 2.65rem; height: 2.65rem; border-radius: .7rem; background: #f0e2d8; color: #8e252b; font-size: .8rem; font-weight: 800; letter-spacing: -.02em; }
+.hero-photo-caption div > span { display: block; color: #957260; font-size: .53rem; font-weight: 700; letter-spacing: .12em; }
+.hero-photo-caption strong { display: block; margin-top: .3rem; font-size: .82rem; font-weight: 700; }
+
+@media (max-width: 760px) {
+  .hero-banner { margin-top: 1rem; border-radius: 1.25rem; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .hero-title { font-size: clamp(2.5rem, 8vw, 3.5rem); }
+  .hero-visual { max-width: 100%; padding: 0 0 1.5rem; }
+  .hero-photo-frame { border-radius: 3rem .9rem .9rem .9rem; }
+  .hero-photo-frame img { height: 230px; }
+  .hero-photo-caption { left: .75rem; right: .75rem; padding: .8rem; }
+  .hero-photo-tag { right: -.25rem; }
+}
+
+/* =========================================
+   CONTENIDO PRINCIPAL Y FILTROS
+   Área del catálogo con botones de categoría.
+   ========================================= */
+.main-content {
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  width: 100%;
+  flex: 1;
+}
+
+/* Contenedor de botones de filtro (Todos/Mandiles/Guardapolvos/Gorras). */
+.filter-container {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+/* Botón de filtro: estado normal. */
+.filter-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: none;
+  cursor: pointer;
+  background-color: #e5e7eb;
+  color: #374151;
+  transition: background-color 0.2s;
+}
+
+/* Botón de filtro: hover. */
+.filter-btn:hover {
+  background-color: #d1d5db;
+}
+
+/* Botón de filtro: categoría seleccionada/activa. */
+.filter-btn.active {
+  background-color: #991b1b;
+  color: #ffffff;
+}
+
+/* =========================================
+   GRILLA DE PRODUCTOS
+   Layout responsive para las tarjetas de producto.
+   ========================================= */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+/* Tablet: 2 columnas de productos. */
+@media (min-width: 640px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Desktop: 4 columnas de productos. */
+@media (min-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   SECCIONES INFORMATIVAS (NOSOTROS / CONTACTO)
+   Bloques inferiores de la home.
+   ========================================= */
+.section-nosotros {
+  background-color: #c7c4c4;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.section-contacto {
+  background-color: #f3f4f6;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+/* Contenedor centrado usado por secciones informativas. */
+.section-container {
+  max-width: 56rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  text-align: center;
+}
+
+/* Título de sección (Nosotros/Contacto). */
+.section-title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 1rem;
+}
+
+/* Botón/enlace de WhatsApp en la sección de contacto. */
+.whatsapp-btn {
+  display: inline-block;
+  background-color: #16a34a;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+/* Hover del botón de WhatsApp. */
+.whatsapp-btn:hover {
+  background-color: #15803d;
+}
+
+/* =========================================
+   PIE DE PÁGINA
+   Footer con copyright y enlaces.
+   ========================================= */
+.footer-container {
+  background-color: #1f2937;
+  color: #d1d5db;
+  text-align: center;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  font-size: 0.875rem;
+}
+
+/* =========================================
+   AUTENTICACIÓN (LOGIN / RECUPERACIÓN)
+   Contenedor y tarjeta del formulario de acceso.
+   ========================================= */
+.auth-container {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+/* Tarjeta visual del formulario de autenticación. */
+.auth-card {
+  background-color: #ffffff;
+  padding: 2.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 444px;
+  border: 1px solid #f3f4f6;
+}
+
+/* Título del formulario (Iniciar sesión / Recuperar contraseña). */
+.auth-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #1f2937;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+/* Subtítulo/ayuda bajo el título del formulario. */
+.auth-subtitle {
+  font-size: 0.875rem;
+  color: #6b7280;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+/* =========================================
+   CAMPOS DE FORMULARIO (AUTH)
+   Labels e inputs del login/recuperación.
+   ========================================= */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+/* Etiqueta del campo. */
+.form-group label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.375rem;
+}
+
+/* Input de texto/email/password. */
+.form-group input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #d1d5db;
+  font-size: 0.875rem;
+  outline: none;
+  box-sizing: border-box;
+}
+
+/* Estado focus del input: resalta el borde con color de marca. */
+.form-group input:focus {
+  border-color: #991b1b;
+  box-shadow: 0 0 0 2px rgba(153, 27, 27, 0.2);
+}
+
+/* =========================================
+   ENLACES Y BOTONES DE AUTH
+   Acciones secundarias y botón principal.
+   ========================================= */
+.auth-link {
+  color: #991b1b;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+/* Hover de enlaces de auth. */
+.auth-link:hover {
+  color: #7f1d1d;
+}
+
+/* Botón principal de envío (Ingresar, Enviar código, etc.). */
+.auth-submit-btn {
+  width: 100%;
+  background-color: #991b1b;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+  transition: background-color 0.2s;
+}
+
+/* Hover del botón principal de auth. */
+.auth-submit-btn:hover {
+  background-color: #7f1d1d;
+}
+
+/* Texto inferior del formulario (mensajes/pistas). */
+.auth-footer-text {
+  font-size: 0.875rem;
+  color: #6b7280;
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+/* =========================================
+   BUSCADOR DEL HERO
+   Input de búsqueda sobre el banner principal.
+   ========================================= */
+.search-container {
+  position: relative;
+  max-width: 29rem;
+  margin-top: .65rem;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.search-container > svg { position: absolute; left: 1rem; width: 1.15rem; height: 1.15rem; color: #8d6b60; pointer-events: none; }
+
+/* Campo de búsqueda: ancho, borde redondeado y sombra. */
+.search-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 3.35rem;
+  padding: .875rem 1rem .875rem 2.8rem;
+  font-size: .9rem;
+  border-radius: .8rem;
+  border: 1px solid #f4dfd4;
+  outline: none;
+  color: #1c1917;
+  background: #fffbf6;
+  box-shadow: 0 4px 12px #2114151a;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.search-input::placeholder { color: #8b7d72; }
+
+/* Focus del buscador: resalta borde y sombra. */
+.search-input:focus {
+  border-color: #d8a28c;
+  box-shadow: 0 0 0 3px #efbea333;
+}
+
+/* =========================================
+   BOTÓN CERRAR MODAL AUTH
+   Visible solo cuando el modal no es obligatorio.
+   ========================================= */
+.auth-close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  background: transparent;
+  border: none;
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #9ca3af;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+/* Hover del botón cerrar. */
+.auth-close-btn:hover {
+  color: #1f2937;
+}
+
+/* =========================================
+   LOGO EN AUTH
+   Imagen/logo y nombre del sistema en el formulario.
+   ========================================= */
+.auth-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Variante antigua de icono circular (se conserva por compatibilidad). */
+.auth-logo-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 9999px;
+  background-color: #991b1b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  box-shadow: 0 4px 10px rgba(153, 27, 27, 0.25);
+}
+
+/* Imagen del logo del sistema en la pantalla de autenticación. */
+.auth-logo-img {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 1rem;
+  object-fit: cover;
+  box-shadow: 0 8px 20px rgba(153, 27, 27, 0.18);
+  border: 2px solid #fee2e2;
+}
+
+/* Nombre de marca bajo el logo. */
+.auth-logo-name {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: #991b1b;
+  letter-spacing: 0.02em;
+}
+
+/* =========================================
+   MENSAJES DE FORMULARIO
+   Error, éxito y pistas/ayuda.
+   ========================================= */
+.auth-error,
+.auth-success,
+.auth-hint {
+  display: block;
+  font-size: 0.8125rem;
+  border-radius: 0.5rem;
+  padding: 0.625rem 0.75rem;
+  margin-bottom: 1rem;
+}
+
+/* Mensaje de error (validación/credenciales). */
+.auth-error {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+/* Mensaje de éxito (ej. contraseña actualizada). */
+.auth-success {
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #15803d;
+}
+
+/* Pista o mensaje informativo neutro. */
+.auth-hint {
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  color: #4b5563;
+  padding: 0.5rem 0.75rem;
+  margin-top: 0.375rem;
+  margin-bottom: 0;
+}
+
+/* =========================================
+   PANEL DE ADMINISTRACIÓN
+   Contenedor y tarjeta principal del dashboard.
+   ========================================= */
+.admin-container {
+  min-height: 100vh;
+  background-color: var(--color-fondo-calido);
+  padding: 1.5rem 1rem 3rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Tarjeta principal del admin; contiene tabs y contenido. */
+.admin-card {
+  max-width: 76rem;
+  margin: 0 auto;
+}
+
+/* Encabezado del admin: título y acción de volver. */
+.admin-header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  border: 1px solid #7e3439;
+  border-radius: 1.35rem;
+  color: #fff9f3;
+  background: radial-gradient(ellipse at 85% 0, #b4474938, transparent 50%),
+    linear-gradient(110deg, #2b1b1d, #6b1f25 70%, #8e252b);
+}
+
+.admin-header::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 23rem;
+  height: 23rem;
+  top: -13rem;
+  right: 6rem;
+  border: 1px solid #ffffff12;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3rem #ffffff04, 0 0 0 6rem #ffffff03;
+  pointer-events: none;
+}
+
+/* Título del panel de administración. */
+.admin-header h1 {
+  margin: .6rem 0;
+  font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -.04em;
+  font-weight: 750;
+}
+
+.admin-header-eyebrow { font-size: .6rem; font-weight: 700; letter-spacing: .18em; color: #e0b59f; }
+.admin-header-copy > p { color: #e6c6b7; font-size: .88rem; line-height: 1.6; }
+.admin-header-actions { display: flex; align-items: flex-end; flex-direction: column; gap: .75rem; }
+.admin-header-role { font-size: .7rem; color: #f0d3c4; }
+.admin-back-button { display: inline-flex; align-items: center; gap: .65rem; padding: .7rem 1rem; border: 1px solid #ffffff33; border-radius: .7rem; background: #ffffff0d; color: #fff9f3; font-size: .8rem; font-weight: 650; cursor: pointer; transition: background-color .2s; }
+.admin-back-button:hover { background: #ffffff1c; }
+.admin-back-button:focus-visible { outline: 2px solid #edc2a8; outline-offset: 3px; }
+
+/* Lista vertical usada en la pestaña Stock. */
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* Fila de stock: producto a la izquierda, input a la derecha. */
+.admin-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.875rem 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  color: #1f2937;
+}
+
+/* Etiqueta de categoría pequeña (usada en stock/productos/usuarios). */
+.admin-category {
+  margin-left: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #6b7280;
+  text-transform: uppercase;
+}
+
+/* Badge de estado (OK/Bajo/Sin stock, rol, etc.). */
+.admin-status {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Estado OK/positivo. */
+.admin-status-ok {
+  background-color: #ecfdf5;
+  color: #047857;
+}
+
+/* Estado de advertencia/bajo. */
+.admin-status-warn {
+  background-color: #fffbeb;
+  color: #b45309;
+}
+
+/* Estado crítico/sin stock/peligro. */
+.admin-status-danger {
+  background-color: #fef2f2;
+  color: #b91c1c;
+}
+
+/* Control de edición de stock (label + input numérico). */
+.admin-stock {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+/* Input numérico de stock. */
+.admin-stock input {
+  width: 5rem;
+  padding: 0.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  outline: none;
+}
+
+/* Focus del input de stock. */
+.admin-stock input:focus {
+  border-color: #991b1b;
+  box-shadow: 0 0 0 2px rgba(153, 27, 27, 0.2);
+}
+
+/* =========================================
+   LOGIN OBLIGATORIO (PUERTA DE ENTRADA)
+   Pantalla completa cuando no hay sesión.
+   ========================================= */
+.login-gate {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f9fafb;
+  padding: 1rem;
+}
+
+/* Ajuste del contenedor auth cuando se usa como puerta de login. */
+.login-gate .auth-container {
+  min-height: 0;
+  padding: 0;
+  width: 100%;
+}
+
+/* =========================================
+   PESTAÑAS DEL ADMIN
+   Navegación entre Resumen/Productos/Stock/Empleados.
+   ========================================= */
+.admin-tabs {
+  display: flex;
+  gap: .35rem;
+  margin: 1.25rem 0 1.5rem;
+  padding: .4rem;
+  border: 1px solid #e9e1d8;
+  border-radius: .9rem;
+  background: #fffdfa;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+/* Botón de pestaña. */
+.admin-tab {
+  background: none;
+  border: none;
+  flex-shrink: 0;
+  border-radius: .55rem;
+  padding: .7rem 1.1rem;
+  font-weight: 700;
+  font-size: .8rem;
+  color: #78716c;
+  cursor: pointer;
+  transition: color .2s ease, background-color .2s ease;
+}
+
+/* Hover de pestaña. */
+.admin-tab:hover {
+  color: #574841;
+  background: #faf7f4;
+}
+
+/* Pestaña activa: color de marca y borde inferior. */
+.admin-tab.active {
+  color: var(--color-acento);
+  background: #f4e7df;
+}
+
+.admin-tab:focus-visible { outline: 2px solid var(--color-acento); outline-offset: -2px; }
+
+/* =========================================
+   FORMULARIOS DEL ADMIN
+   Usado por CRUD de productos y creación de empleados.
+   ========================================= */
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Título del formulario admin. */
+.admin-form h2 {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: #1f2937;
+}
+
+/* Label de campo dentro del formulario admin. */
+.admin-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+/* Inputs/select/textarea del formulario admin. */
+.admin-form input,
+.admin-form select,
+.admin-form textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+  background-color: #ffffff;
+  outline: none;
+  box-sizing: border-box;
+}
+
+/* Focus de campos del formulario admin. */
+.admin-form input:focus,
+.admin-form select:focus,
+.admin-form textarea:focus {
+  border-color: #991b1b;
+  box-shadow: 0 0 0 2px rgba(153, 27, 27, 0.2);
+}
+
+/* Grilla de campos del formulario (2 columnas en desktop). */
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+/* Contenedor de botones del formulario (Guardar/Cancelar/Crear). */
+.admin-form-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Vista previa de imagen en formulario de producto. */
+.admin-preview {
+  width: 7.5rem;
+  height: 5.5rem;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  border: 1px solid #e5e7eb;
+}
+
+/* =========================================
+   LISTADOS DEL ADMIN
+   Tarjetas/listas de productos y empleados.
+   ========================================= */
+.admin-products {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Título de la sección de listado. */
+.admin-products h2 {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: #1f2937;
+}
+
+/* Item de listado (producto o cuenta). */
+.admin-product {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+}
+
+/* Miniatura de producto en listado admin. */
+.admin-thumb {
+  width: 4rem;
+  height: 4rem;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  border: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+
+/* Información principal del item (nombre, categoría, precio/correo). */
+.admin-product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex: 1;
+  min-width: 11rem;
+  color: #1f2937;
+}
+
+/* Ajuste de categoría cuando está dentro de info de producto. */
+.admin-product-info .admin-category {
+  margin-left: 0;
+}
+
+/* Precio en listado de productos admin. */
+.admin-price {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #15803d;
+}
+
+/* Contenedor de acciones por item (Editar/Eliminar). */
+.admin-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Botón base del admin. */
+.admin-btn {
+  border: 1px solid #d1d5db;
+  background-color: #ffffff;
+  color: #374151;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* Hover del botón base. */
+.admin-btn:hover {
+  background-color: #f3f4f6;
+}
+
+/* Botón primario (crear/guardar). */
+.admin-btn.primary {
+  background-color: #991b1b;
+  border-color: #991b1b;
+  color: #ffffff;
+}
+
+/* Hover del botón primario. */
+.admin-btn.primary:hover {
+  background-color: #7f1d1d;
+}
+
+/* Botón de peligro (eliminar). */
+.admin-btn.danger {
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+/* Hover del botón de peligro. */
+.admin-btn.danger:hover {
+  background-color: #fef2f2;
+}
+
+/* Estado deshabilitado de botones admin. */
+.admin-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   ANIMACIONES GLOBALES
+   Keyframes y utilidades para entradas/transiciones suaves.
+   ========================================= */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes cart-bump {
+  0% {
+    transform: scale(1);
+  }
+
+  30% {
+    transform: scale(1.25);
+  }
+
+  60% {
+    transform: scale(0.96);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Utilidades de animación reutilizables. */
+.anim-fade-in {
+  animation: fade-in 0.28s ease-out both;
+}
+
+.anim-fade-slide-up {
+  animation: fade-slide-up 0.35s ease-out both;
+}
+
+.anim-fade-slide-down {
+  animation: fade-slide-down 0.25s ease-out both;
+}
+
+.anim-scale-in {
+  animation: scale-in 0.32s ease-out both;
+}
+
+.anim-cart-bump {
+  animation: cart-bump 0.35s ease-out;
+}
+
+/* =========================================
+   RESPONSIVE ADMIN
+   Ajustes para pantallas pequeñas.
+   ========================================= */
+@media (max-width: 640px) {
+
+  /* El formulario pasa a una sola columna en móvil. */
+  .admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .admin-header-actions { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; width: 100%; }
+  .admin-header-eyebrow { font-size: .55rem; }
+}
+
+/* =========================================
+   ACCESIBILIDAD: REDUCIR MOVIMIENTO
+   Desactiva/reduce animaciones si el usuario lo prefiere.
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Renovación visual: acceso y tienda con una jerarquía más limpia y actual. */
+.app-container {
+  background: #f5f6f8;
+  color: #17212b;
+}
+
+.main-content { max-width: 78rem; padding-top: 2.5rem; }
+.filter-container { justify-content: flex-start; flex-wrap: wrap; }
+.filter-btn { padding: .65rem 1.15rem; background: #fff; box-shadow: 0 2px 8px rgba(20,28,38,.06); }
+.filter-btn.active { background: #8e252b; }
+.section-nosotros { background: #fff; }
+.section-contacto { background: #f1f2f4; }
+
+.login-gate {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 12% 85%, rgba(167, 43, 50, .14), transparent 35%),
+    radial-gradient(ellipse at 90% 10%, rgba(115, 31, 37, .13), transparent 34%),
+    #f4f5f7;
+}
+
+.login-gate::before, .login-gate::after {
+  position: absolute;
+  width: 19rem;
+  height: 19rem;
+  border: 1px solid rgba(127,29,29,.10);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+.login-gate::before { top: -11rem; left: -6rem; box-shadow: 0 0 0 2rem rgba(127,29,29,.025), 0 0 0 4rem rgba(127,29,29,.02); }
+.login-gate::after { right: -10rem; bottom: -12rem; width: 27rem; height: 27rem; box-shadow: 0 0 0 2rem rgba(127,29,29,.025), 0 0 0 4rem rgba(127,29,29,.02); }
+.login-gate .auth-container { position: relative; z-index: 1; }
+.login-gate .auth-card {
+  max-width: 460px;
+  padding: clamp(2rem, 5vw, 3rem);
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 1.5rem;
+  box-shadow: 0 30px 80px rgba(35,24,24,.13), 0 4px 14px rgba(35,24,24,.05);
+}
+.login-gate .auth-logo { margin-bottom: 1.75rem; }
+.login-gate .auth-logo-img { width: 4rem; height: 4rem; border-radius: 1.2rem; }
+.auth-brand-caption { color: #9ca3af; font-size: .62rem; font-weight: 800; letter-spacing: .2em; }
+.login-gate .auth-title { font-size: 1.9rem; letter-spacing: -.035em; }
+.login-gate .auth-subtitle { margin-bottom: 1.8rem; }
+.login-gate .form-group { margin-bottom: 1.1rem; }
+.login-gate .form-group input { min-height: 3rem; border-radius: .75rem; background: #fbfbfc; }
+.login-gate .auth-submit-btn { min-height: 3.1rem; border-radius: .75rem; background: linear-gradient(105deg, #7f1d1d, #a72b32); box-shadow: 0 8px 18px rgba(127,29,29,.2); }
+.login-gate .auth-submit-btn:hover { background: linear-gradient(105deg, #681719, #8e252b); }
+
+/* Pantalla de acceso dividida: presentación de la empresa y formulario. */
+.login-gate { padding: clamp(1rem, 4vw, 3rem); }
+.login-gate .auth-container { max-width: 1120px; }
+.auth-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(360px, .82fr);
+  width: 100%;
+  min-height: 640px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 1.75rem;
+  background: #fff;
+  box-shadow: 0 30px 90px rgba(35,24,24,.15), 0 5px 18px rgba(35,24,24,.05);
+}
+.auth-company-panel {
+  position: relative;
+  display: flex;
+  min-height: 640px;
+  overflow: hidden;
+  background: #3b2020;
+  color: white;
+}
+.auth-company-photo, .auth-company-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+.auth-company-photo { object-fit: cover; object-position: center 38%; transform: scale(1.01); }
+.auth-company-shade { background: linear-gradient(180deg, rgba(30,17,17,.28) 0%, rgba(30,17,17,.2) 35%, rgba(30,17,17,.9) 100%), linear-gradient(90deg, rgba(43,23,23,.2), transparent 75%); }
+.auth-company-content { position: relative; z-index: 1; display: flex; width: 100%; flex-direction: column; justify-content: space-between; padding: clamp(1.5rem, 4vw, 3rem); }
+.auth-company-brand { display: flex; align-items: center; gap: .8rem; font-size: 1.05rem; font-weight: 800; letter-spacing: .01em; text-shadow: 0 2px 12px rgba(0,0,0,.25); }
+.auth-company-symbol { display: grid; width: 2.8rem; height: 2.8rem; place-items: center; border: 1px solid rgba(255,255,255,.52); border-radius: .9rem; background: rgba(255,255,255,.13); font-size: .85rem; letter-spacing: .08em; backdrop-filter: blur(8px); }
+.auth-company-copy { max-width: 34rem; padding-bottom: .4rem; }
+.auth-company-eyebrow, .auth-company-caption, .auth-form-eyebrow { font-size: .68rem; font-weight: 800; letter-spacing: .18em; }
+.auth-company-eyebrow { color: #f6c8c8; }
+.auth-company-copy h1 { margin: .9rem 0 1rem; font-size: clamp(2.2rem, 4vw, 3.6rem); font-weight: 800; line-height: 1.04; letter-spacing: -.045em; }
+.auth-company-copy p { max-width: 31rem; color: rgba(255,255,255,.82); font-size: .98rem; line-height: 1.75; }
+.auth-company-divider { width: 3.25rem; height: 3px; margin: 1.4rem 0 .9rem; border-radius: 99px; background: #e8a4a5; }
+.auth-company-caption { color: rgba(255,255,255,.72); font-size: .62rem; }
+.login-gate .auth-layout .auth-card { display: flex; max-width: none; flex-direction: column; justify-content: center; padding: clamp(2rem, 5vw, 4rem); border: 0; border-radius: 0; box-shadow: none; }
+.auth-form-eyebrow { display: block; margin-bottom: .75rem; color: #9a3438; text-align: center; }
+.login-gate .auth-title { margin-bottom: .55rem; }
+.login-gate .auth-subtitle { color: #707783; }
+.login-gate .auth-card form { margin-top: .35rem; }
+.login-gate .auth-card .auth-link { text-decoration: none; }
+.login-gate .auth-card .auth-link:hover { text-decoration: underline; }
+
+@media (max-width: 640px) {
+  .filter-container { justify-content: center; }
+}
+
+@media (max-width: 760px) {
+  .login-gate { align-items: flex-start; padding: 1rem; }
+  .auth-layout { grid-template-columns: 1fr; min-height: 0; border-radius: 1.25rem; }
+  .auth-company-panel { min-height: 320px; }
+  .auth-company-content { min-height: 320px; padding: 1.5rem; }
+  .auth-company-copy h1 { max-width: 27rem; font-size: 2.15rem; }
+  .auth-company-copy p { display: none; }
+  .auth-company-divider { margin: .85rem 0 .65rem; }
+  .login-gate .auth-layout .auth-card { min-height: 410px; padding: 2rem 1.5rem; }
+}
+
+/* Paleta cálida: superficies crema/carbón y rojo solo como acento de marca. */
+:root {
+  --color-acento: #8e252b;
+  --color-acento-hover: #6f1d22;
+  --color-fondo-calido: #faf7f4;
+  --color-superficie-calida: #ede6dc;
+  --color-carbon: #1c1917;
+}
+
+.app-container { background-color: var(--color-fondo-calido); color: var(--color-carbon); }
+.filter-btn { color: #44403c; background-color: #fffdfa; }
+.filter-btn:hover { background-color: var(--color-superficie-calida); }
+.filter-btn.active { background-color: var(--color-acento); }
+.section-nosotros { background-color: #fffdfa; border-color: #e7dfd6; }
+.section-contacto { background-color: var(--color-superficie-calida); }
+.section-title { color: var(--color-carbon); }
+.footer-container { background-color: #1c1917; }
+.auth-company-shade {
+  background: linear-gradient(180deg, rgba(28,25,23,.18) 0%, rgba(28,25,23,.2) 32%, rgba(28,25,23,.88) 100%),
+    linear-gradient(90deg, rgba(43,27,29,.2), transparent 75%);
+}
+.auth-company-divider { background: #d8a7a1; }
+.auth-company-eyebrow, .auth-form-eyebrow { color: #8e252b; }
+.login-gate .auth-submit-btn { background: var(--color-acento); box-shadow: 0 7px 16px rgba(111,29,34,.16); }
+.login-gate .auth-submit-btn:hover { background: var(--color-acento-hover); }
+.login-gate {
+  background: radial-gradient(ellipse at 8% 12%, rgba(255,255,255,.12), transparent 28%),
+    linear-gradient(118deg, #6f1d22 0%, #8e252b 27%, #d8b9ad 52%, #faf7f4 76%, #ede6dc 100%);
+}
