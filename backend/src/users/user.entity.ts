@@ -14,7 +14,7 @@ export class User {
   @Column({ unique: true })
   email: string;
 
-  // Contraseña temporal en texto plano (solo desarrollo). Se migrará a hash.
+  // Hash bcrypt (60 caracteres). La columna sigue siendo varchar.
   @Column()
   password: string;
 

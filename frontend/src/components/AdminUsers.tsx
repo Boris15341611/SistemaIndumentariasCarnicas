@@ -1,6 +1,13 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { getApiErrorMessage } from '../services/api';
 import { createEmployee, deleteUser, listUsers } from '../services/auth';
+import {
+  PASSWORD_RULE_MESSAGE,
+  PASSWORD_RULES,
+  isPasswordAllowed,
+  passwordChecks,
+  passwordStrength,
+} from '../services/passwordStrength';
 import type { SessionUser } from '../types/user';
 
 interface AdminUsersProps {
@@ -14,8 +21,11 @@ interface FormState {
   confirm: string;
 }
 
-// La contraseña es numérica: se filtra cualquier carácter que no sea dígito.
-const soloDigitos = (value: string): string => value.replace(/\D/g, '').slice(0, 6);
+const STRENGTH_LABEL = {
+  debil: 'Débil',
+  intermedio: 'Intermedia',
+  fuerte: 'Fuerte',
+} as const;
 
 const EMPTY_FORM: FormState = {
   username: '',
@@ -73,6 +83,11 @@ export const AdminUsers: React.FC<AdminUsersProps> = ({ currentUserId }) => {
     setError('');
     setNotice('');
 
+    if (!isPasswordAllowed(form.password)) {
+      setError(PASSWORD_RULE_MESSAGE);
+      return;
+    }
+
     if (form.password !== form.confirm) {
       setError('Las contraseñas no coinciden.');
       return;
@@ -111,6 +126,9 @@ export const AdminUsers: React.FC<AdminUsersProps> = ({ currentUserId }) => {
     await refreshUsers();
   };
 
+  const checks = passwordChecks(form.password);
+  const strength = passwordStrength(form.password);
+
   return (
     <div>
       <form className="admin-form" onSubmit={handleSubmit}>
@@ -146,36 +164,34 @@ export const AdminUsers: React.FC<AdminUsersProps> = ({ currentUserId }) => {
           </label>
 
           <label>
-            Contraseña (6 dígitos)
+            Contraseña
             <input
               type="password"
-              inputMode="numeric"
-              pattern="[0-9]{6}"
-              minLength={6}
-              maxLength={6}
+              minLength={8}
               value={form.password}
-              onChange={(event) =>
-                setForm((prev) => ({ ...prev, password: soloDigitos(event.target.value) }))
-              }
-              placeholder="••••••"
+              onChange={(event) => setForm((prev) => ({ ...prev, password: event.target.value }))}
+              placeholder="Ventas#2026"
               autoComplete="new-password"
               required
             />
+            <span className="auth-hint">Fortaleza: {STRENGTH_LABEL[strength]}</span>
+            <ul className="password-rules">
+              {PASSWORD_RULES.map((rule) => (
+                <li key={rule.id} className={checks[rule.id] ? 'is-met' : undefined}>
+                  {checks[rule.id] ? '✓' : '○'} {rule.label}
+                </li>
+              ))}
+            </ul>
           </label>
 
           <label>
             Confirmar contraseña
             <input
               type="password"
-              inputMode="numeric"
-              pattern="[0-9]{6}"
-              minLength={6}
-              maxLength={6}
+              minLength={8}
               value={form.confirm}
-              onChange={(event) =>
-                setForm((prev) => ({ ...prev, confirm: soloDigitos(event.target.value) }))
-              }
-              placeholder="••••••"
+              onChange={(event) => setForm((prev) => ({ ...prev, confirm: event.target.value }))}
+              placeholder="Ventas#2026"
               autoComplete="new-password"
               required
             />

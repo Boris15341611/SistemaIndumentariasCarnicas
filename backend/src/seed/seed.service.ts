@@ -1,7 +1,9 @@
 import { Injectable, Logger, OnApplicationBootstrap } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Product } from '../products/product.entity';
+import { assertStrongPassword, hashPassword } from '../users/password';
 import { User } from '../users/user.entity';
 
 // Datos iniciales: se insertan solo si las tablas están vacías.
@@ -9,7 +11,6 @@ const SEED_USERS = [
   {
     username: 'admin',
     email: 'admin@carnicospro.com',
-    password: '123456',
     role: 'admin' as const,
   },
   {
@@ -87,6 +88,7 @@ export class SeedService implements OnApplicationBootstrap {
     private readonly users: Repository<User>,
     @InjectRepository(Product)
     private readonly products: Repository<Product>,
+    private readonly config: ConfigService,
   ) {}
 
   async onApplicationBootstrap(): Promise<void> {
@@ -98,10 +100,26 @@ export class SeedService implements OnApplicationBootstrap {
     const total = await this.users.count();
     if (total > 0) return;
 
-    await this.users.save(
-      SEED_USERS.map((user) => this.users.create({ ...user, active: true })),
+    const adminPassword = this.config.get<string>('ADMIN_INITIAL_PASSWORD', '').trim();
+    try {
+      assertStrongPassword(adminPassword);
+    } catch {
+      throw new Error(
+        'Configura ADMIN_INITIAL_PASSWORD con una contraseña fuerte de hasta 72 bytes antes de inicializar la base de datos.',
+      );
+    }
+
+    const users = await Promise.all(
+      SEED_USERS.map(async (user) =>
+        this.users.create({
+          ...user,
+          password: await hashPassword(user.role === 'admin' ? adminPassword : user.password),
+          active: true,
+        }),
+      ),
     );
-    this.logger.log('Usuarios iniciales creados: admin/123456, vendedor/123456');
+    await this.users.save(users);
+    this.logger.log('Usuarios iniciales creados');
   }
 
   private async seedProducts(): Promise<void> {

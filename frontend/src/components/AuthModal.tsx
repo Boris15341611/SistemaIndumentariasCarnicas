@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import imagenEmpresa from '../assets/imagen2.jpeg';
 import { login, requestReset, resetPassword } from '../services/auth';
+import { PASSWORD_RULE_MESSAGE, isPasswordAllowed } from '../services/passwordStrength';
 import type { SessionUser } from '../types/user';
 
 interface AuthModalProps {
@@ -12,8 +13,7 @@ interface AuthModalProps {
 
 type View = 'login' | 'reset';
 
-// La contraseña es numérica: se filtra cualquier carácter que no sea dígito.
-const soloDigitos = (value: string): string => value.replace(/\D/g, '').slice(0, 6);
+const soloCodigo = (value: string): string => value.replace(/\D/g, '').slice(0, 6);
 
 export const AuthModal: React.FC<AuthModalProps> = ({
   onClose,
@@ -82,6 +82,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const handleResetSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     setResetError('');
+
+    if (!isPasswordAllowed(newPassword)) {
+      setResetError(PASSWORD_RULE_MESSAGE);
+      return;
+    }
 
     if (newPassword !== resetConfirm) {
       setResetError('Las contraseñas no coinciden.');
@@ -162,17 +167,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   <input
                     id="login-password"
                     type="password"
-                    inputMode="numeric"
-                    pattern="[0-9]{6}"
-                    minLength={6}
-                    maxLength={6}
-                    placeholder="••••••"
+                    placeholder="Contraseña"
                     value={loginPassword}
-                    onChange={(event) => setLoginPassword(soloDigitos(event.target.value))}
+                    onChange={(event) => setLoginPassword(event.target.value)}
                     autoComplete="current-password"
                     required
                   />
-                  <span className="auth-hint">Solo números, 6 dígitos.</span>
                 </div>
 
                 {loginError && <p className="auth-error" role="alert">{loginError}</p>}
@@ -236,7 +236,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         maxLength={6}
                         placeholder="123456"
                         value={resetCode}
-                        onChange={(event) => setResetCode(soloDigitos(event.target.value))}
+                        onChange={(event) => setResetCode(soloCodigo(event.target.value))}
                         autoComplete="one-time-code"
                         required
                       />
@@ -247,17 +247,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       <input
                         id="reset-new-password"
                         type="password"
-                        inputMode="numeric"
-                        pattern="[0-9]{6}"
-                        minLength={6}
-                        maxLength={6}
-                        placeholder="••••••"
+                        minLength={8}
+                        placeholder="Ventas#2026"
                         value={newPassword}
-                        onChange={(event) => setNewPassword(soloDigitos(event.target.value))}
+                        onChange={(event) => setNewPassword(event.target.value)}
                         autoComplete="new-password"
                         required
                       />
-                      <span className="auth-hint">Solo números, 6 dígitos.</span>
+                      <span className="auth-hint">{PASSWORD_RULE_MESSAGE}</span>
                     </div>
 
                     <div className="form-group">
@@ -265,13 +262,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       <input
                         id="reset-confirm"
                         type="password"
-                        inputMode="numeric"
-                        pattern="[0-9]{6}"
-                        minLength={6}
-                        maxLength={6}
-                        placeholder="••••••"
+                        minLength={8}
+                        placeholder="Ventas#2026"
                         value={resetConfirm}
-                        onChange={(event) => setResetConfirm(soloDigitos(event.target.value))}
+                        onChange={(event) => setResetConfirm(event.target.value)}
                         autoComplete="new-password"
                         required
                       />

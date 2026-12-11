@@ -492,6 +492,24 @@
   margin-bottom: 0;
 }
 
+.password-rules {
+  list-style: none;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.1rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.password-rules li {
+  color: #6b7280;
+}
+
+.password-rules li.is-met {
+  color: #15803d;
+}
+
 /* =========================================
    PANEL DE ADMINISTRACIÓN
    Contenedor y tarjeta principal del dashboard.

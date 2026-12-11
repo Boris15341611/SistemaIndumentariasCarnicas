@@ -40,7 +40,7 @@ Desarrollar una aplicación web para el control de ventas e inventario de indume
 - **Panel → Resumen**: ventas diarias de los últimos 7/30 días, indicadores de importe/ticket promedio y gráficos de porcentajes de pedidos e inventario.
 - Las ventas incluyen pedidos activos confirmados o entregados, agrupados por fecha de creación en hora local. Pendientes/cancelados solo cuentan en la distribución de estados. El stock muestra el inventario actual, independiente del periodo.
 - Datos iniciales (solo con tablas vacías): usuarios `admin`/`vendedor` y 5 productos de ejemplo.
-- Pendiente de seguridad real: las contraseñas se guardan en **texto plano** (solo desarrollo, sin JWT todavía).
+- Las contraseñas nuevas se guardan con bcrypt. Las cuentas antiguas que aún tienen una contraseña en texto plano se migran al iniciar sesión correctamente. JWT y permisos en la API están pendientes.
 
 ## Puesta en marcha
 
@@ -54,7 +54,6 @@ Desarrollar una aplicación web para el control de ventas e inventario de indume
 ```bash
 cd backend
 npm install
-npm run start:dev
 ```
 
 Configuración por defecto en `backend/.env`:
@@ -66,10 +65,11 @@ DB_PORT=3306
 DB_USER=root
 DB_PASSWORD=
 DB_NAME=carnicospro
+ADMIN_INITIAL_PASSWORD=
 CORS_ORIGIN=http://localhost:5173
 ```
 
-La primera vez, TypeORM crea las tablas (`users`, `products`, `orders`, `order_items`) y el seed inserta los datos iniciales.
+Si la tabla de usuarios está vacía, configura `ADMIN_INITIAL_PASSWORD` en `backend/.env` antes de ejecutar `npm run start:dev`. Genera una contraseña única de 24 caracteres en tu gestor de contraseñas, con mayúsculas, minúsculas, números y símbolos. El seed exige al menos 12 caracteres con esa combinación y admite hasta 72 bytes. TypeORM crea las tablas y el seed guarda la contraseña como hash bcrypt. Después de inicializar la base puedes quitar la variable del archivo.
 
 Prueba: `GET http://localhost:3000/api/health`.
 
@@ -103,15 +103,26 @@ Backend (`backend/`):
 - `npm run start:dev` – API con recarga automática
 - `npm run build` – compilar a `dist/`
 - `npm run start:prod` – ejecutar compilado
+- `npm run admin:password` – cambiar la contraseña del administrador existente
 
 ## Cuentas de prueba
 
 | Usuario | Contraseña | Rol | Origen |
 |---|---|---|---|
-| `admin` | `123456` | Administrador | Seed |
+| `admin` | Definida al inicializar o cambiar la contraseña | Administrador | Seed |
 | `vendedor` | `123456` | Empleado | Seed |
 
-La contraseña es numérica de 6 dígitos (temporal).
+La cuenta `vendedor` conserva su contraseña temporal de demostración.
+
+### Cambiar la contraseña del administrador existente
+
+Con MySQL en ejecución, abre una terminal interactiva en `backend/` y ejecuta:
+
+```bash
+npm run admin:password
+```
+
+Introduce dos veces la contraseña generada en tu gestor. El comando oculta la entrada y actualiza el hash de la cuenta activa `admin` en la base configurada en `backend/.env`. Comprueba el acceso con la clave nueva y confirma que la anterior se rechaza. Para una cuenta existente, el cambio se realiza con este comando.
 
 ## Endpoints principales
 
@@ -128,7 +139,7 @@ La contraseña es numérica de 6 dígitos (temporal).
 
 ## Próximas fases
 
-1. Seguridad real: hash de contraseñas, JWT, guards por rol, CAPTCHA y bloqueo por intentos.
+1. Seguridad: JWT, guards por rol, CAPTCHA y bloqueo por intentos.
 2. Recuperación de contraseña y logs de acceso (usuario/IP/evento/navegador/fecha).
 3. Reporte PDF.
 4. Swagger/Scalar, deploy gratuito, Docker y Kubernetes.

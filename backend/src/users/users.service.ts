@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { assertPasswordAllowed, hashPassword } from './password';
 import { User, UserRole } from './user.entity';
 
 export interface PublicUser {
@@ -62,9 +63,7 @@ export class UsersService {
     if (!isValidEmail(email)) {
       throw new BadRequestException('Ingresa un correo electrónico válido.');
     }
-    if (!/^\d{6}$/.test(password)) {
-      throw new BadRequestException('La contraseña debe tener exactamente 6 dígitos.');
-    }
+    assertPasswordAllowed(password);
 
     const existing = await this.users.findOne({
       where: [{ username }, { email }],
@@ -73,23 +72,40 @@ export class UsersService {
       throw new ConflictException('El nombre de usuario o el correo ya están registrados.');
     }
 
-    const user = this.users.create({ username, email, password, role, active: true });
+    const user = this.users.create({
+      username,
+      email,
+      password: await hashPassword(password),
+      role,
+      active: true,
+    });
     const saved = await this.users.save(user);
     return toPublicUser(saved);
   }
 
   async updatePassword(id: number, password: string): Promise<void> {
-    if (!/^\d{6}$/.test(password)) {
-      throw new BadRequestException('La contraseña debe tener exactamente 6 dígitos.');
-    }
+    const next = (password ?? '').trim();
+    assertPasswordAllowed(next);
 
     const user = await this.users.findOne({ where: { id, active: true } });
     if (!user) {
       throw new NotFoundException('La cuenta no existe.');
     }
 
-    user.password = password;
-    await this.users.save(user);
+    const result = await this.users.update({ id, active: true }, { password: await hashPassword(next) });
+    if (result.affected !== 1) {
+      throw new NotFoundException('La cuenta no existe.');
+    }
+  }
+
+  // Guarda un hash ya calculado, sin volver a clasificar la fortaleza.
+  // El login lo usa para pasar a hash las cuentas que todavía están en claro.
+  async savePasswordHash(id: number, previousPassword: string, passwordHash: string): Promise<boolean> {
+    const result = await this.users.update(
+      { id, active: true, password: previousPassword },
+      { password: passwordHash },
+    );
+    return result.affected === 1;
   }
 
   async remove(id: number): Promise<void> {
