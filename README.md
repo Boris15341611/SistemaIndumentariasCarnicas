@@ -2,6 +2,11 @@
 
 Monorepo del proyecto **CárnicosPro**, un sistema web para la gestión de ventas e inventario de indumentaria para la industria cárnica (mandiles, guardapolvos, gorras).
 
+## Nueva contraseña admin
+
+admin: A!76nyEmylYvF5hyANO57HI3LZH
+
+
 ## Objetivo
 
 Desarrollar una aplicación web para el control de ventas e inventario de indumentaria para la industria cárnica, con catálogo público, cuentas de cliente y operación interna por roles.
